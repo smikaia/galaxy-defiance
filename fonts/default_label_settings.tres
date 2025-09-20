@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://d13intxgpnees"]
+
+[ext_resource type="FontFile" uid="uid://dn4g1niy3n7xy" path="res://fonts/kenney_mini_square.ttf" id="1_81w3j"]
+
+[resource]
+font = ExtResource("1_81w3j")
+font_size = 8

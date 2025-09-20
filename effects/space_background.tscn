@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://bcje2b4sp4na0"]
+
+[ext_resource type="Texture2D" uid="uid://c7yp1i245rplo" path="res://assets/space.png" id="1_jd7cu"]
+[ext_resource type="Script" path="res://effects/space_background.gd" id="1_ufo0y"]
+[ext_resource type="Texture2D" uid="uid://d384iol8c5ffg" path="res://assets/far_stars.png" id="2_dedwn"]
+[ext_resource type="Texture2D" uid="uid://d27n1rhu3vx8w" path="res://assets/close_stars.png" id="3_5jj2e"]
+
+[node name="SpaceBackground" type="ParallaxBackground"]
+script = ExtResource("1_ufo0y")
+
+[node name="SpaceLayer" type="ParallaxLayer" parent="."]
+unique_name_in_owner = true
+motion_mirroring = Vector2(0, 240)
+
+[node name="Space" type="TextureRect" parent="SpaceLayer"]
+offset_right = 160.0
+offset_bottom = 240.0
+texture = ExtResource("1_jd7cu")
+stretch_mode = 1
+
+[node name="FarStarsLayer" type="ParallaxLayer" parent="."]
+unique_name_in_owner = true
+motion_mirroring = Vector2(0, 240)
+
+[node name="FarStars" type="TextureRect" parent="FarStarsLayer"]
+offset_right = 160.0
+offset_bottom = 240.0
+texture = ExtResource("2_dedwn")
+stretch_mode = 1
+
+[node name="CloseStarsLayer" type="ParallaxLayer" parent="."]
+unique_name_in_owner = true
+motion_mirroring = Vector2(0, 240)
+
+[node name="CloseStars" type="TextureRect" parent="CloseStarsLayer"]
+offset_right = 160.0
+offset_bottom = 240.0
+texture = ExtResource("3_5jj2e")
+stretch_mode = 1

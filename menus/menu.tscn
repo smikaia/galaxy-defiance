@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://7k0coujvlsb6"]
+
+[ext_resource type="PackedScene" uid="uid://bcje2b4sp4na0" path="res://effects/space_background.tscn" id="1_55imq"]
+[ext_resource type="Script" uid="uid://dhd4i5lu6cfwb" path="res://menus/menu.gd" id="1_mhbnc"]
+[ext_resource type="LabelSettings" uid="uid://btx6yk6gg02ob" path="res://fonts/title_label_settings.tres" id="2_5l4o8"]
+[ext_resource type="LabelSettings" uid="uid://d13intxgpnees" path="res://fonts/default_label_settings.tres" id="3_jolw3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wde1w"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mhbnc")
+
+[node name="SpaceBackground" parent="." instance=ExtResource("1_55imq")]
+process_mode = 4
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Galaxy Defiance"
+label_settings = ExtResource("2_5l4o8")
+horizontal_alignment = 1
+
+[node name="StartLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Tap anywhere to start"
+label_settings = ExtResource("3_jolw3")
+horizontal_alignment = 1
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+position = Vector2(80, 120)
+scale = Vector2(8, 12)
+shape = SubResource("RectangleShape2D_wde1w")
+passby_press = true
+action = "ui_accept"

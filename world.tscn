@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://dxgd1of2y8u8l"]
+
+[ext_resource type="Script" uid="uid://7lk3ric8xf2k" path="res://world.gd" id="1_23160"]
+[ext_resource type="PackedScene" uid="uid://dmq4nkl7derem" path="res://player_ship/ship.tscn" id="1_gs8vn"]
+[ext_resource type="Resource" uid="uid://d1spjyovlk5ys" path="res://game_stats.tres" id="2_0qx2f"]
+[ext_resource type="PackedScene" uid="uid://bcje2b4sp4na0" path="res://effects/space_background.tscn" id="2_s3rnd"]
+[ext_resource type="PackedScene" uid="uid://c1qnk75pvlclu" path="res://enemies/enemy_generator.tscn" id="3_e7d8q"]
+[ext_resource type="LabelSettings" uid="uid://d13intxgpnees" path="res://fonts/default_label_settings.tres" id="5_apr5h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apwly"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_23160")
+game_stats = ExtResource("2_0qx2f")
+
+[node name="ship" parent="." instance=ExtResource("1_gs8vn")]
+position = Vector2(80, 216)
+
+[node name="SpaceBackground" parent="." instance=ExtResource("2_s3rnd")]
+process_mode = 4
+
+[node name="EnemyGenerator" parent="." instance=ExtResource("3_e7d8q")]
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_right = 160.0
+offset_bottom = 16.0
+text = "Score"
+label_settings = ExtResource("5_apr5h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TouchScreenButtonLeft" type="TouchScreenButton" parent="."]
+position = Vector2(40, 120)
+scale = Vector2(4, 12)
+shape = SubResource("RectangleShape2D_apwly")
+passby_press = true
+action = "ui_left"
+visibility_mode = 1
+
+[node name="TouchScreenButtonRight" type="TouchScreenButton" parent="."]
+position = Vector2(120, 120)
+scale = Vector2(4, 12)
+shape = SubResource("RectangleShape2D_apwly")
+passby_press = true
+action = "ui_right"
+visibility_mode = 1

@@ -1,0 +1,78 @@
+[gd_scene load_steps=17 format=3 uid="uid://dwx5mbh2da6ar"]
+
+[ext_resource type="Script" path="res://enemies/enemy.gd" id="1_ebkak"]
+[ext_resource type="Script" path="res://components/stats_component.gd" id="1_rps7s"]
+[ext_resource type="Script" path="res://components/move_component.gd" id="2_b1e2x"]
+[ext_resource type="Script" path="res://components/scale_component.gd" id="3_mo81r"]
+[ext_resource type="Script" path="res://components/flash_component.gd" id="4_ava7l"]
+[ext_resource type="Script" path="res://components/shake_component.gd" id="5_yq17y"]
+[ext_resource type="Script" path="res://components/hurtbox_component.gd" id="7_qyka4"]
+[ext_resource type="Script" path="res://components/hitbox_component.gd" id="8_mr78c"]
+[ext_resource type="Script" path="res://components/hurt_component.gd" id="9_mu5pg"]
+[ext_resource type="Script" path="res://components/spawner_component.gd" id="10_3oxrl"]
+[ext_resource type="PackedScene" uid="uid://crqpdst4q0ipm" path="res://effects/explosion_effect.tscn" id="11_l2bfo"]
+[ext_resource type="Script" path="res://components/destroyed_component.gd" id="12_wo6wp"]
+[ext_resource type="Script" path="res://components/score_component.gd" id="13_n53hr"]
+[ext_resource type="Resource" uid="uid://d1spjyovlk5ys" path="res://game_stats.tres" id="14_thvud"]
+[ext_resource type="AudioStream" uid="uid://cvkb646gbwrbo" path="res://sounds/hit_sound.wav" id="15_7r82c"]
+[ext_resource type="Script" path="res://components/variable_pitch_audio_stream_player.gd" id="16_pttcb"]
+
+[node name="Enemy" type="Node2D"]
+script = ExtResource("1_ebkak")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="StatsComponent" type="Node" parent="."]
+script = ExtResource("1_rps7s")
+
+[node name="MoveComponent" type="Node" parent="." node_paths=PackedStringArray("actor")]
+script = ExtResource("2_b1e2x")
+actor = NodePath("..")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="ScaleComponent" type="Node" parent="." node_paths=PackedStringArray("sprite")]
+script = ExtResource("3_mo81r")
+sprite = NodePath("../AnimatedSprite2D")
+
+[node name="FlashComponent" type="Node" parent="." node_paths=PackedStringArray("sprite")]
+script = ExtResource("4_ava7l")
+sprite = NodePath("../AnimatedSprite2D")
+
+[node name="ShakeComponent" type="Node" parent="." node_paths=PackedStringArray("node")]
+script = ExtResource("5_yq17y")
+node = NodePath("../AnimatedSprite2D")
+
+[node name="HurtboxComponent" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("7_qyka4")
+
+[node name="HitboxComponent" type="Area2D" parent="."]
+collision_layer = 0
+script = ExtResource("8_mr78c")
+
+[node name="HurtComponent" type="Node" parent="." node_paths=PackedStringArray("stats_component", "hurtbox_component")]
+script = ExtResource("9_mu5pg")
+stats_component = NodePath("../StatsComponent")
+hurtbox_component = NodePath("../HurtboxComponent")
+
+[node name="SpawnerComponent" type="Node2D" parent="."]
+script = ExtResource("10_3oxrl")
+scene = ExtResource("11_l2bfo")
+
+[node name="DestroyedComponent" type="Node" parent="." node_paths=PackedStringArray("actor", "stats_component", "destroy_effect_spawner_component")]
+script = ExtResource("12_wo6wp")
+actor = NodePath("..")
+stats_component = NodePath("../StatsComponent")
+destroy_effect_spawner_component = NodePath("../SpawnerComponent")
+
+[node name="ScoreComponent" type="Node" parent="."]
+script = ExtResource("13_n53hr")
+game_stats = ExtResource("14_thvud")
+
+[node name="VariablePitchAudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_7r82c")
+volume_db = 5.0
+bus = &"Sounds"
+script = ExtResource("16_pttcb")

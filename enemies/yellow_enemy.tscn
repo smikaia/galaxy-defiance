@@ -1,0 +1,66 @@
+[gd_scene load_steps=10 format=3 uid="uid://c8pcygp82mc82"]
+
+[ext_resource type="PackedScene" uid="uid://dwx5mbh2da6ar" path="res://enemies/enemy.tscn" id="1_muqu1"]
+[ext_resource type="Texture2D" uid="uid://i74fhlbkrs5u" path="res://assets/yellow_enemy.png" id="2_2x2q3"]
+[ext_resource type="Script" path="res://enemies/yellow_enemy.gd" id="2_q37ki"]
+[ext_resource type="Script" path="res://components/border_bounce_component.gd" id="4_tgh5l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ntte"]
+atlas = ExtResource("2_2x2q3")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcbx3"]
+atlas = ExtResource("2_2x2q3")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ul4n6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ntte")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcbx3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stno1"]
+size = Vector2(16, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1b6c8"]
+size = Vector2(10, 8)
+
+[node name="YellowEnemy" instance=ExtResource("1_muqu1")]
+script = ExtResource("2_q37ki")
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_ul4n6")
+autoplay = "default"
+
+[node name="StatsComponent" parent="." index="1"]
+health = 6
+
+[node name="MoveComponent" parent="." index="2"]
+velocity = Vector2(0, 10)
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="3"]
+position = Vector2(-8.9407e-07, -2.98023e-08)
+scale = Vector2(0.8, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" index="0"]
+shape = SubResource("RectangleShape2D_stno1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" index="0"]
+shape = SubResource("RectangleShape2D_1b6c8")
+debug_color = Color(0.94902, 0.152941, 0.427451, 0.419608)
+
+[node name="ScoreComponent" parent="." index="12"]
+adjust_amount = 10
+
+[node name="BorderBounceComponent" type="Node" parent="." index="13" node_paths=PackedStringArray("actor", "move_component")]
+script = ExtResource("4_tgh5l")
+actor = NodePath("..")
+move_component = NodePath("../MoveComponent")
